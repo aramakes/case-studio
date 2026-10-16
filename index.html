@@ -102,7 +102,7 @@ h2{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spaci
 .sizerow input{flex:1;min-width:0;accent-color:var(--accent)}
 .sizebox{width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:var(--paper-2);flex:none}
 #sizeDot{border-radius:50%;background:var(--ink)}
-.stickers{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.stickers{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:300px;overflow-y:auto;padding:4px;margin:-4px}
 .st{aspect-ratio:1;max-width:100%;border:0;border-radius:12px;background:var(--paper-2);font-size:24px;line-height:1;display:grid;place-items:center;padding:0;
   font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;transition:transform .12s}
 .st:hover{transform:scale(1.08) rotate(-4deg)}
@@ -116,6 +116,29 @@ h2{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spaci
 .keys kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 4px}
 
 .show .rail,.show .drawer{opacity:.35;pointer-events:none}
+
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(20,16,24,.5);display:grid;place-items:center;
+  padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet-card{background:var(--paper);color:var(--ink);border-radius:20px;width:min(780px,100%);max-height:100%;overflow:auto;padding:18px 20px 22px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet-head h2{font-family:var(--display);font-weight:400;font-size:26px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.savebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.savebar label{font-weight:700}
+.savebar input{flex:1;min-width:160px;font:inherit;font-weight:600;border:1.5px solid var(--line);border-radius:12px;padding:5px 12px;background:var(--paper);color:var(--ink)}
+.sheet-note{margin:0;font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--paper-2);border-radius:16px;padding:10px;min-width:0}
+.card.current{outline:3px solid var(--accent)}
+.card .thumb{border:0;padding:12px 0;border-radius:12px;background:var(--mat);display:grid;place-items:center}
+.card .thumb img{width:62%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.card b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.card small{color:var(--muted);font-size:12px}
+.card .row{display:flex;gap:6px}
+.card .row .btn{flex:1;justify-content:center;padding:3px 6px;font-size:13px}
+.btn.sure{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.empty{margin:0;padding:24px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
 
 @media (max-width:880px){
   html,body{height:auto}
@@ -141,7 +164,7 @@ h2{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spaci
 
 <div class="app" id="app">
   <header class="top">
-    <div class="brand"><h1>Case<span>.</span>Studio</h1><span class="model">6.1″ phone case</span></div>
+    <div class="brand"><h1>Case<span>.</span>Studio</h1><span class="model" id="modelLbl">6.1″ phone case</span></div>
     <button class="chip" id="wetChip" type="button" title="Pick up the hair dryer">
       <svg class="drop" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c-.4 0-.7.2-.9.5C9.4 5.6 5.5 10.8 5.5 14.5a6.5 6.5 0 0 0 13 0c0-3.7-3.9-8.9-5.6-11.5-.2-.3-.5-.5-.9-.5z"/></svg>
       <span id="wetText">All dry</span>
@@ -149,6 +172,8 @@ h2{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spaci
     <div class="actions">
       <button class="btn" id="undoBtn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Undo</button>
       <button class="btn" id="newBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New<span class="lbl-long">&nbsp;case</span></button>
+      <button class="btn" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="5" rx="1"/></svg>Save</button>
+      <button class="btn" id="designsBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="10" rx="2"/><rect x="14" y="3" width="7" height="10" rx="2"/><rect x="3" y="16" width="18" height="5" rx="2"/></svg>My designs</button>
       <button class="btn primary" id="showBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.8 1.4 5.9L12 16l-4.9 3.2 1.4-5.9L4 9.5l5.8-.9z"/></svg><span id="showLbl">Show off</span></button>
       <button class="btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
     </div>
@@ -195,6 +220,20 @@ h2{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spaci
       </section>
       <p class="keys">Shortcuts: <kbd>S</kbd> spray · <kbd>B</kbd> brush · <kbd>P</kbd> pen · <kbd>G</kbd> glitter · <kbd>M</kbd> blend ·<kbd>D</kbd> dryer · <kbd>T</kbd> stickers · <kbd>E</kbd> eraser · <kbd>Ctrl Z</kbd> undo</p>
     </aside>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-card">
+    <div class="sheet-head"><h2 id="sheetTitle">My designs</h2><button class="btn" id="sheetClose" type="button">Close</button></div>
+    <form class="savebar" id="saveForm">
+      <label for="designName">Name</label>
+      <input id="designName" maxlength="40" placeholder="Sparkly unicorn case" autocomplete="off">
+      <button class="btn primary" type="submit" id="saveSubmit">Save this design</button>
+      <button class="btn" type="button" id="saveAsNew" hidden>Save as a new design</button>
+    </form>
+    <p class="sheet-note">Your designs are kept in this browser on this device.</p>
+    <div class="cards" id="cards"></div>
   </div>
 </div>
 
@@ -251,7 +290,17 @@ const SWATCHES = ['#ff1f4b','#ff5a36','#ff8a00','#ffc400','#fff04a','#c6f432','#
   '#ff4fd8','#ff8fc7','#ffc2d9','#ffe0b5','#fff6d6','#d9f7c4','#bdf0ff',
   '#cfd6ff','#e7d4ff','#9a0f2e','#7a4a2a','#c58b52','#0d3b66','#1d6b3a',
   '#ffffff','#c9c6cc','#8f8a96','#4b4752','#16141a','#d4af37','RAINBOW'];
-const STICKERS = ['⭐','💖','🌈','🦄','🐱','🐶','🍓','🌸','✨','🔥','🍩','🦋','😎','👑','🍕','🌙','⚡','🎀','🍦','🐸','🌻','💎','🎧','🐼','🌵','🍉','🚀','👽','🐙','🍒'];
+const STICKERS = [
+  '⭐','💖','🌈','🦄','🐱','🐶','🍓','🌸','✨','🔥','🍩','🦋','😎','👑','🍕',
+  '🌙','⚡','🎀','🍦','🐸','🌻','💎','🎧','🐼','🌵','🍉','🚀','👽','🐙','🍒',
+  '😍','🥰','😂','🤩','😜','🥳','😇','🤪','😺','😻','🦊','🐰','🐻','🐨','🐯',
+  '🦁','🐮','🐷','🐵','🐧','🐥','🦉','🐢','🐬','🐳','🦈','🐠','🦀','🐝','🐞',
+  '🦖','🐲','🦩','🦜','🐿️','🦔','🦥','🐌','🦭','🐣','🍎','🍋','🍑','🍍','🥝',
+  '🥑','🍌','🍇','🫐','🍔','🍟','🌮','🍿','🧁','🍰','🍪','🍫','🍬','🍭','🧋',
+  '🥤','🍡','🍙','🌷','🌹','🌺','🍀','🍄','🌴','🌊','☀️','⛅','❄️','🌟','💫',
+  '🪐','🌍','☁️','🎈','🎁','🎉','🎮','🎨','🎸','🎤','📷','💌','💡','🏀','⚽',
+  '🛹','🏆','🎯','🧸','🪩','💅','👟','🕶️','🧿','🔮'
+];
 const BASES = { lilac: ['Lilac', '#e3d6ff'], blush: ['Blush', '#ffd3df'], mint: ['Mint', '#c9f2df'], sky: ['Sky', '#cfe8ff'],
   lemon: ['Lemon', '#fff3b0'], white: ['White', '#fbfbfa'], black: ['Black', '#1f2025'], clear: ['Clear', '#dfe5ea'] };
 
@@ -352,6 +401,7 @@ $('newBtn').onclick = () => {
   dctx.clearRect(0, 0, W, H); wctx.clearRect(0, 0, W, H);
   stickers = []; selected = null; drips = [];
   $('exampleNote').hidden = true;
+  currentId = null; currentName = ''; updateDesignLbl();
   syncUI(); scheduleSave(); sample();
   toast('Fresh case! Undo brings the old one back.');
 };
@@ -508,13 +558,9 @@ function stickerImg(e) {
   const em = mk(), ex = em.getContext('2d');
   ex.font = '300px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
   ex.textAlign = 'center'; ex.textBaseline = 'middle'; ex.fillText(e, N / 2, N / 2 + 16);
-  const sil = mk(), sx = sil.getContext('2d');
-  sx.drawImage(em, 0, 0); sx.globalCompositeOperation = 'source-in'; sx.fillStyle = '#fff'; sx.fillRect(0, 0, N, N);
-  const out = mk(), ox = out.getContext('2d');
-  for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832; ox.drawImage(sil, Math.cos(a) * 22, Math.sin(a) * 22); }
   const fin = mk(), fx2 = fin.getContext('2d');
   fx2.shadowColor = 'rgba(0,0,0,.28)'; fx2.shadowBlur = 20; fx2.shadowOffsetY = 10;
-  fx2.drawImage(out, 0, 0); fx2.shadowColor = 'transparent'; fx2.drawImage(em, 0, 0);
+  fx2.drawImage(em, 0, 0);
   stCache.set(e, fin); return fin;
 }
 function hitSticker(x, y) {
@@ -594,6 +640,7 @@ cv.addEventListener('wheel', e => {
 }, { passive: false });
 
 addEventListener('keydown', e => {
+  if (!$('sheet').hidden) { if (e.key === 'Escape') closeSheet(); return; }
   if (e.target.tagName === 'INPUT') return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
   if ((e.key === 'Delete' || e.key === 'Backspace') && selected) { e.preventDefault(); $('stDelete').click(); return; }
@@ -811,12 +858,124 @@ const ro = new ResizeObserver(() => {
 });
 ro.observe(mat);
 
+/* ---------- my designs (IndexedDB, this browser only) ---------- */
+let currentId = null, currentName = '', designs = [], dbP = null;
+function db() {
+  if (!dbP) dbP = new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open('caseStudio', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('designs', { keyPath: 'id' });
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch (e) { rej(e); }
+  });
+  return dbP;
+}
+async function store(mode, fn) {
+  const d = await db();
+  return new Promise((res, rej) => {
+    const tx = d.transaction('designs', mode), req = fn(tx.objectStore('designs'));
+    tx.oncomplete = () => res(req && req.result); tx.onerror = tx.onabort = () => rej(tx.error);
+  });
+}
+const toBlob = c => new Promise(r => c.toBlob(r, 'image/png'));
+function thumbnail() {
+  const keepIn = ptr.in, keepSel = selected; ptr.in = false; selected = null;
+  render(performance.now());
+  ptr.in = keepIn; selected = keepSel;
+  const t = document.createElement('canvas'); t.width = 160; t.height = Math.round(160 * H / W);
+  t.getContext('2d').drawImage(cv, P * S, P * S, W * S, H * S, 0, 0, t.width, t.height);
+  return t.toDataURL('image/png');
+}
+function updateDesignLbl() {
+  $('modelLbl').textContent = currentName ? `Editing “${currentName}”` : '6.1″ phone case';
+  $('saveSubmit').textContent = currentId ? 'Save changes' : 'Save this design';
+  $('saveAsNew').hidden = !currentId;
+}
+async function saveDesign(asNew) {
+  const name = ($('designName').value.trim() || currentName || `Design ${designs.length + 1}`).slice(0, 40);
+  const newId = crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
+  const id = (!asNew && currentId) || newId;
+  try {
+    const rec = { id, name, updated: Date.now(), base: baseKey, stickers: JSON.parse(JSON.stringify(stickers)),
+      dry: await toBlob(dry), wet: await toBlob(wet), thumb: thumbnail() };
+    await store('readwrite', s => s.put(rec));
+  } catch (e) { toast("Couldn't save. This browser window is blocking storage."); return; }
+  currentId = id; currentName = name; $('designName').value = name;
+  updateDesignLbl(); scheduleSave(); toast(`Saved “${name}”`);
+  await refreshList();
+}
+async function openDesign(id) {
+  const rec = designs.find(d => d.id === id); if (!rec) return;
+  try {
+    const [bd, bw] = await Promise.all([createImageBitmap(rec.dry), createImageBitmap(rec.wet)]);
+    pushUndo();
+    dctx.clearRect(0, 0, W, H); wctx.clearRect(0, 0, W, H);
+    dctx.drawImage(bd, 0, 0, W, H); wctx.drawImage(bw, 0, 0, W, H);
+  } catch (e) { toast("Couldn't open that design."); return; }
+  baseKey = BASES[rec.base] ? rec.base : 'lilac';
+  stickers = JSON.parse(JSON.stringify(rec.stickers || []));
+  selected = null; drips = [];
+  currentId = rec.id; currentName = rec.name;
+  $('exampleNote').hidden = true;
+  updateDesignLbl(); syncUI(); scheduleSave(); sample(); closeSheet();
+  toast(`Opened “${rec.name}”. Undo takes you back.`);
+}
+async function refreshList() {
+  try { designs = (await store('readonly', s => s.getAll())) || []; } catch (e) { designs = []; }
+  designs.sort((a, b) => b.updated - a.updated);
+  const wrap = $('cards'); wrap.innerHTML = '';
+  if (!designs.length) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = 'No saved designs yet. Give this one a name and press Save.';
+    wrap.appendChild(p); return;
+  }
+  for (const d of designs) {
+    const card = document.createElement('div'); card.className = 'card' + (d.id === currentId ? ' current' : '');
+    const th = document.createElement('button'); th.type = 'button'; th.className = 'thumb'; th.setAttribute('aria-label', `Open ${d.name}`);
+    const img = document.createElement('img'); img.src = d.thumb; img.alt = ''; th.appendChild(img);
+    th.onclick = () => openDesign(d.id);
+    const b = document.createElement('b'); b.textContent = d.name;
+    const sm = document.createElement('small');
+    sm.textContent = d.id === currentId ? 'Open now' : 'Saved ' + new Date(d.updated).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    const row = document.createElement('div'); row.className = 'row';
+    const op = document.createElement('button'); op.type = 'button'; op.className = 'btn'; op.textContent = 'Open'; op.onclick = () => openDesign(d.id);
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn'; del.textContent = 'Delete';
+    let armed = null;
+    del.onclick = async () => {
+      if (!armed) {
+        del.textContent = 'Sure?'; del.classList.add('sure');
+        armed = setTimeout(() => { armed = null; del.textContent = 'Delete'; del.classList.remove('sure'); }, 3000);
+        return;
+      }
+      clearTimeout(armed);
+      try { await store('readwrite', s => s.delete(d.id)); } catch (e) {}
+      if (d.id === currentId) { currentId = null; currentName = ''; updateDesignLbl(); scheduleSave(); }
+      toast(`Deleted “${d.name}”`); refreshList();
+    };
+    row.append(op, del);
+    card.append(th, b, sm, row); wrap.appendChild(card);
+  }
+}
+function openSheet() {
+  if (show) $('showBtn').click();
+  $('designName').value = currentName; updateDesignLbl();
+  $('sheet').hidden = false; refreshList();
+  setTimeout(() => $('designName').focus(), 30);
+}
+function closeSheet() { $('sheet').hidden = true; }
+$('designsBtn').onclick = openSheet;
+$('saveBtn').onclick = () => { if (currentId) saveDesign(false); else openSheet(); };
+$('sheetClose').onclick = closeSheet;
+$('sheet').addEventListener('pointerdown', e => { if (e.target.id === 'sheet') closeSheet(); });
+$('saveForm').addEventListener('submit', e => { e.preventDefault(); saveDesign(false); });
+$('saveAsNew').onclick = () => saveDesign(true);
+
 /* ---------- save / load ---------- */
 let saveT;
 function scheduleSave() { clearTimeout(saveT); saveT = setTimeout(save, 900); }
 function save() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ v: 1, base: baseKey, stickers,
+    localStorage.setItem(KEY, JSON.stringify({ v: 1, base: baseKey, stickers, cid: currentId, cname: currentName,
       dry: dry.toDataURL('image/webp', .92), wet: wet.toDataURL('image/webp', .92) }));
   } catch (e) {}
 }
@@ -856,6 +1015,7 @@ function starter() {
   if (data && data.v === 1) {
     baseKey = BASES[data.base] ? data.base : 'lilac';
     stickers = Array.isArray(data.stickers) ? data.stickers : [];
+    currentId = data.cid || null; currentName = data.cname || ''; updateDesignLbl();
     loadImg(data.dry, dctx); loadImg(data.wet, wctx);
   } else starter();
   $('size').value = size;
