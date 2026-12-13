@@ -1,17 +1,15 @@
 # Case Studio
 
-The whole app is the single file `index.html`.
+Phone case designer for **ARA Makes**, built with Vite + TypeScript and deployed to GitHub Pages (`https://aramakes.github.io/case-studio/`).
 
-## Shipping changes: update BOTH places
+## Structure
 
-The app lives in two places, and they do not sync with each other:
+- `index.html` — app shell and modal markup
+- `src/main.ts` — canvas painting tools, stickers, WebAudio sound effects, IndexedDB saved designs, and shared `ara-games` coins integration
+- `src/constants.ts`, `src/color.ts`, `src/style.css` — tool/palette definitions, colour/sizing helpers, and craft-desk layout styles
+- `kit/profile.ts`, `schemas/profile.ts` — shared `ara-games` IndexedDB profile store
 
-1. **GitHub:** https://github.com/aramakes/case-studio (branch `main`)
-2. **Claude artifact:** https://claude.ai/artifact/2yCsozooDFvh8Rsfhv2wma
+## Shipping changes
 
-After any change to `index.html`, once the user wants it shipped:
-
-1. Commit and push to `main`.
-2. Republish `index.html` to the artifact URL above with the Artifact tool, passing that URL as `url` so the link stays the same. Read the live artifact first and merge any changes it has that the repo doesn't.
-
-The job isn't finished until both are updated. Tell the user when each one is done.
+1. Run `npm run check` and `npm run build`.
+2. Commit and push to `main` (GitHub Actions deploys `dist/` to GitHub Pages via `.github/workflows/pages.yml`).
