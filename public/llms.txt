@@ -1,0 +1,20 @@
+# Case Studio
+
+> Design a colourful phone case in this free, ad-free browser game by ARA Games. Spray paint, brush, pen, and glitter in many colours, blend and smudge, dry wet paint with a hair dryer, drag and spin stickers onto a case, save and name your designs, and show them off in 3D.
+
+## What You Do
+- Spray paint, brush, pen, and glitter in many colours on a phone case canvas.
+- Blend and smudge wet paint, then dry it with a hair dryer.
+- Drag and spin stickers onto your case, save and name your designs, and show them off in 3D.
+- Runs directly in any modern desktop or mobile browser with no downloads, no accounts, and no ads.
+
+## Safety & Privacy
+- 100% free to play: no ads, no in-app purchases, no cookies, no cross-site tracking, and no personal data collected.
+- Uses cookie-free Cloudflare Web Analytics strictly for anonymous, aggregate traffic and performance metrics (page views, referrers, and Core Web Vitals); IP addresses are discarded at the edge with no fingerprinting or user profiles.
+- Designs are saved locally in your browser using IndexedDB — nothing is uploaded to a server.
+- Part of the kid-safe ARA Games collection ("Ara" only).
+
+## Links
+- Play: https://aramakes.github.io/case-studio/
+- ARA Games Hub: https://aramakes.github.io/ara-games/
+- YouTube Channel: https://www.youtube.com/@ARA_Makes
