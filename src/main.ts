@@ -1,3 +1,10 @@
+import '@fontsource/bagel-fat-one/latin-400.css';
+import '@fontsource/baloo-2/latin-400.css';
+import '@fontsource/baloo-2/latin-600.css';
+import '@fontsource/baloo-2/latin-700.css';
+import '@fontsource/baloo-2/latin-800.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
 import './style.css';
 import { getPlayer, recordPlay } from '../kit/profile.ts';
 import { dryerR, hexToHsl, stSize } from './color.ts';
