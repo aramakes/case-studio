@@ -6,8 +6,12 @@ import {
   GAME_URL,
   HUB_URL,
   OG_IMAGE,
+  SEO_HEAD_MARKER,
+  THEME_COLOR,
   TITLE,
   buildJsonLd,
+  buildSeoHeadHtml,
+  injectSeoHead,
   jsonLdScriptTag,
 } from './seo.ts';
 
@@ -67,5 +71,26 @@ describe('jsonLdScriptTag', () => {
     expect(tag).toMatch(/^<script type="application\/ld\+json">/);
     expect(tag).toMatch(/<\/script>$/);
     expect(tag).toContain('VideoGame');
+  });
+});
+
+describe('buildSeoHeadHtml and injectSeoHead', () => {
+  it('renders meta tags, theme color, JSON-LD, and beacon script', () => {
+    const head = buildSeoHeadHtml();
+    expect(head).toContain(`<title>${TITLE}</title>`);
+    expect(head).toContain(`<meta name="theme-color" content="${THEME_COLOR}">`);
+    expect(head).toContain(jsonLdScriptTag());
+    expect(head).toContain(CF_BEACON_SCRIPT);
+  });
+
+  it('replaces exactly one SEO marker in HTML', () => {
+    const result = injectSeoHead(`<head>\n${SEO_HEAD_MARKER}\n</head>`);
+    expect(result).not.toContain(SEO_HEAD_MARKER);
+    expect(result).toContain(CF_BEACON_SCRIPT);
+  });
+
+  it('throws when the SEO marker is missing or duplicated', () => {
+    expect(() => injectSeoHead('<head></head>')).toThrow(/found 0/);
+    expect(() => injectSeoHead(`<head>${SEO_HEAD_MARKER}${SEO_HEAD_MARKER}</head>`)).toThrow(/found 2/);
   });
 });

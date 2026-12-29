@@ -9,8 +9,8 @@
 - Runs directly in any modern desktop or mobile browser with no downloads, no accounts, and no ads.
 
 ## Safety & Privacy
-- 100% free to play: no ads, no in-app purchases, no cookies, no cross-site tracking, and no personal data collected.
-- Uses cookie-free Cloudflare Web Analytics strictly for anonymous, aggregate traffic and performance metrics (page views, referrers, and Core Web Vitals); IP addresses are discarded at the edge with no fingerprinting or user profiles.
+- 100% free to play: no ads, no in-app purchases, no user accounts, and no advertising cookies.
+- Uses cookie-free Cloudflare Web Analytics for aggregate traffic and performance metrics (page views, referrers, and Core Web Vitals). The game itself does not store personal information, and Cloudflare Web Analytics is designed to measure aggregate metrics without cookies, browser fingerprinting, or cross-site user profiles.
 - Designs are saved locally in your browser using IndexedDB — nothing is uploaded to a server.
 - Part of the kid-safe ARA Games collection ("Ara" only).
 
