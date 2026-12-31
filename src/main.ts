@@ -6,7 +6,7 @@ import '@fontsource/baloo-2/latin-800.css';
 import '@fontsource/dm-mono/latin-400.css';
 import '@fontsource/dm-mono/latin-500.css';
 import './style.css';
-import { getPlayer, recordPlay } from '../kit/profile.ts';
+import { recordPlay } from '../kit/profile.ts';
 import { dryerR, hexToHsl, stSize } from './color.ts';
 import {
   BASES,
@@ -1336,8 +1336,7 @@ async function saveDesign(asNew: boolean): Promise<void> {
   toast(`Saved “${name}”`);
   if (asNew || !wasExisting) {
     try {
-      const player = await getPlayer();
-      await recordPlay('case_studio', { coins: player.coins + 5 });
+      await recordPlay('case_studio', { coins: 5 });
     } catch {
       // ignore shared coin storage errors
     }
