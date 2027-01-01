@@ -53,7 +53,7 @@ export async function putPlayer(p: Player): Promise<void> {
   });
 }
 
-/** One shared write path: bump this game's play count (and optionally coins/unlocks). */
+/** One shared write path: bump this game's play count and apply optional coin delta (added to current coins) / unlocks. */
 export async function recordPlay(gameId: string, patch?: Partial<{ coins: number; unlocked: string[] }>): Promise<Player> {
   const p = touch(await getPlayer(), gameId, new Date().toISOString(), patch);
   await putPlayer(p);

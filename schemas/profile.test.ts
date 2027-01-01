@@ -14,6 +14,14 @@ describe('shared player profile', () => {
     expect(playerErrors(p)).toEqual([]);
   });
 
+  it('adds positive patch.coins as a delta to an existing balance', () => {
+    const existing = { ...emptyPlayer(), coins: 20 };
+    const updated = touch(existing, 'case_studio', '2026-12-31T00:00:00.000Z', { coins: 5 });
+    expect(updated.coins).toBe(25);
+    expect(updated.games.case_studio.plays).toBe(1);
+    expect(playerErrors(updated)).toEqual([]);
+  });
+
   it('adds plays and keeps unlocks unique and coins >= 0', () => {
     let p = touch(emptyPlayer(), 'ara_world', '2026-10-30T09:00:00.000Z', { coins: 3, unlocked: ['a'] });
     p = touch(p, 'ara_world', '2026-10-30T10:00:00.000Z', { coins: -10, unlocked: ['a', 'b'] });

@@ -8,6 +8,7 @@ import '@fontsource/dm-mono/latin-500.css';
 import './style.css';
 import { recordPlay } from '../kit/profile.ts';
 import { dryerR, hexToHsl, stSize } from './color.ts';
+import { GAME_ID, awardDesignSave } from './rewards.ts';
 import {
   BASES,
   H,
@@ -683,7 +684,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (show) return;
   if (!played) {
     played = true;
-    void recordPlay('case_studio').catch(() => undefined);
+    void recordPlay(GAME_ID).catch(() => undefined);
   }
   initAudio();
   cv.setPointerCapture(e.pointerId);
@@ -1334,12 +1335,10 @@ async function saveDesign(asNew: boolean): Promise<void> {
   updateDesignLbl();
   scheduleSave();
   toast(`Saved “${name}”`);
-  if (asNew || !wasExisting) {
-    try {
-      await recordPlay('case_studio', { coins: 5 });
-    } catch {
-      // ignore shared coin storage errors
-    }
+  try {
+    await awardDesignSave(asNew, wasExisting);
+  } catch {
+    // ignore shared coin storage errors
   }
   await refreshList();
 }
